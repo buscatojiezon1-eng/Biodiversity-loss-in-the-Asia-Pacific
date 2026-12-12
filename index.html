@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asia-Pacific Biodiversity Crisis | Regional Conservation &amp; Ecosystem Observatory</title>
+  <meta name="description" content="An interactive educational report and data dashboard examining biodiversity loss across the Asia-Pacific region—home to over 40% of Earth's biodiversity and 60% of the world's population." />
+  <meta name="keywords" content="Asia-Pacific biodiversity loss, Coral Triangle, Sundaland deforestation, IUCN Red List Asia, 30x30 conservation, Philippine Eagle, Mekong River biodiversity" />
+  <meta name="author" content="Asia-Pacific Conservation Observatory" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social & Google Preview Tags -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Asia-Pacific Biodiversity Crisis: Regional Conservation &amp; Ecosystem Observatory" />
+  <meta property="og:description" content="Explore interactive regional hotspots, drivers of ecosystem decline, threatened flagship species, and 30x30 policy simulations across the Asia-Pacific." />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- JSON-LD Structured Data for Google Search Indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Biodiversity Loss in the Asia-Pacific: Ecosystems at a Tipping Point",
+    "description": "Comprehensive interactive report detailing biodiversity decline, ecological hotspots, key drivers, flagship endangered species, and Kunming-Montreal 30x30 conservation pathways in the Asia-Pacific.",
+    "about": [
+      { "@type": "Thing", "name": "Biodiversity loss" },
+      { "@type": "Place", "name": "Asia-Pacific" },
+      { "@type": "Place", "name": "Coral Triangle" }
+    ],
+    "educationalUse": "Research and Environmental Education",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function configureTailwind() {
+      const customConfig = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Newsreader"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              forest: {
+                950: '#0a1f18',
+                900: '#102e24',
+                800: '#184435',
+                700: '#215c48',
+                600: '#2c7a60',
+                100: '#e5f2ed',
+                50: '#f3f9f6',
+              },
+              sand: {
+                50: '#fbf9f5',
+                100: '#f4efe6',
+                200: '#e7decb',
+                300: '#d5c6a9',
+              },
+              terracotta: {
+                600: '#c84b31',
+                500: '#de5b3e',
+                100: '#fbeae6',
+              },
+              amberalert: {
+                600: '#b45309',
+                500: '#d97706',
+                100: '#fef3c7',
+              },
+              slatecharcoal: '#1e2523',
+            },
+          },
+        },
+      };
+
+      if (typeof window !== 'undefined' && window.tailwind) {
+        window.tailwind.config = customConfig;
+      } else {
+        window.addEventListener('DOMContentLoaded', function () {
+          if (window.tailwind) {
+            window.tailwind.config = customConfig;
+          }
+        });
+      }
+    })();
+  </script>
+
+  <style>
+    body {
+      background-color: #fbf9f5;
+      color: #1e2523;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4efe6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #215c48;
+      border-radius: 9999px;
+    }
+    /* Range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #d5c6a9;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #184435;
+      border: 3px solid #fbf9f5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .hotspot-pulse {
+      animation: pulseRing 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-800 selection:text-sand-50">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#overview" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-forest-900 text-sand-50 flex items-center justify-center shadow-sm group-hover:bg-forest-800 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-editorial font-bold text-lg tracking-tight text-forest-950 block leading-none">APAC BioWatch</span>
+            <span class="text-[11px] uppercase tracking-widest text-forest-700 font-semibold">Ecosystem Observatory</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#overview" data-nav="overview" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-forest-900 bg-forest-100/80 transition">Overview</a>
+          <a href="#hotspots" data-nav="hotspots" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-sand-100 transition">Hotspots</a>
+          <a href="#drivers" data-nav="drivers" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-sand-100 transition">Drivers &amp; Simulator</a>
+          <a href="#species" data-nav="species" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-sand-100 transition">Threatened Species</a>
+          <a href="#solutions" data-nav="solutions" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-forest-900 hover:bg-sand-100 transition">Action Hub</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <a href="#solutions" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-sand-50 text-xs font-semibold shadow-sm transition">
+            Join the Pledge
+          </a>
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-forest-900 hover:bg-sand-200/70 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-sand-50 border-b border-sand-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="#overview" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-forest-900 bg-forest-100">Overview</a>
+      <a href="#hotspots" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sand-100">Regional Hotspots</a>
+      <a href="#drivers" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sand-100">Drivers &amp; Policy Simulator</a>
+      <a href="#species" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sand-100">Threatened Species</a>
+      <a href="#solutions" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sand-100">Solutions &amp; Action Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="overview" class="relative overflow-hidden bg-forest-950 text-sand-50 pt-14 pb-20 lg:pt-20 lg:pb-24">
+      <!-- Subtle Topographic SVG Pattern Background -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <defs>
+            <pattern id="topo" width="120" height="120" patternUnits="userSpaceOnUse">
+              <path d="M0 60 Q 30 20, 60 60 T 120 60" fill="none" stroke="#e7decb" stroke-width="1.2"/>
+              <path d="M0 90 Q 40 50, 80 90 T 120 90" fill="none" stroke="#e7decb" stroke-width="0.8"/>
+              <path d="M0 30 Q 25 0, 50 30 T 120 30" fill="none" stroke="#e7decb" stroke-width="0.8"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#topo)" />
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Narrative -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/90 border border-forest-700 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+              <span>Critical Planetary Decisive Zone</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-sand-50">
+              The Asia-Pacific Biodiversity Crisis: <span class="italic font-normal text-amber-300">Earth’s Richest Ecosystems at a Tipping Point</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-sand-200/90 leading-relaxed max-w-2xl">
+              Spanning from the towering Himalayas to the coral archipelagos of the Pacific, the Asia-Pacific region safeguards <strong class="text-sand-50 font-semibold">over 40% of Earth’s terrestrial and marine biodiversity</strong> while sustaining <strong class="text-sand-50 font-semibold">nearly 60% of the global human population</strong>. Rapid land conversion, overfishing, and warming seas now threaten irreversible ecological collapse—making regional conservation the decisive battleground for global life.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#hotspots" class="px-6 py-3.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white font-semibold text-sm shadow-lg shadow-terracotta-600/25 transition">
+                Explore Regional Hotspots
+              </a>
+              <a href="#drivers" class="px-6 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 border border-forest-700 text-sand-100 font-semibold text-sm transition">
+                Simulate 30x30 Policy Impact
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Metric Cards -->
+          <div class="lg:col-span-5">
+            <div class="bg-forest-900/80 backdrop-blur-md border border-forest-700/80 rounded-2xl p-5 sm:p-6 shadow-2xl">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-forest-800">
+                <span class="text-xs font-semibold uppercase tracking-widest text-sand-300">Key Regional Indicators</span>
+                <span class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-400/20 px-2.5 py-0.5 rounded-full">Click card for context</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="heroMetricsGrid">
+                <!-- Metric 1 -->
+                <button onclick="selectHeroMetric(0)" class="hero-metric-btn text-left p-4 rounded-xl bg-forest-950/90 border-2 border-terracotta-500 transition hover:bg-forest-950">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-500">Wildlife Decline</span>
+                    <span class="text-xs text-sand-300">1970–2020</span>
+                  </div>
+                  <div class="font-editorial text-3xl sm:text-4xl font-bold text-sand-50 mt-1">-60%</div>
+                  <p class="text-xs text-sand-200/80 mt-1">Average drop in monitored vertebrate populations (WWF LPI)</p>
+                </button>
+
+                <!-- Metric 2 -->
+                <button onclick="selectHeroMetric(1)" class="hero-metric-btn text-left p-4 rounded-xl bg-forest-950/60 border-2 border-transparent hover:border-forest-600 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">IUCN Red List</span>
+                    <span class="text-xs text-sand-300">Threatened</span>
+                  </div>
+                  <div class="font-editorial text-3xl sm:text-4xl font-bold text-sand-50 mt-1">15,400+</div>
+                  <p class="text-xs text-sand-200/80 mt-1">Asia-Pacific species facing high extinction risk</p>
+                </button>
+
+                <!-- Metric 3 -->
+                <button onclick="selectHeroMetric(2)" class="hero-metric-btn text-left p-4 rounded-xl bg-forest-950/60 border-2 border-transparent hover:border-forest-600 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Coral Triangle</span>
+                    <span class="text-xs text-sand-300">Marine Core</span>
+                  </div>
+                  <div class="font-editorial text-3xl sm:text-4xl font-bold text-sand-50 mt-1">76%</div>
+                  <p class="text-xs text-sand-200/80 mt-1">Of all known reef-building coral species concentrated here</p>
+                </button>
+
+                <!-- Metric 4 -->
+                <button onclick="selectHeroMetric(3)" class="hero-metric-btn text-left p-4 rounded-xl bg-forest-950/60 border-2 border-transparent hover:border-forest-600 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-orange-400">Forest &amp; Wetlands</span>
+                    <span class="text-xs text-sand-300">Habitat Loss</span>
+                  </div>
+                  <div class="font-editorial text-3xl sm:text-4xl font-bold text-sand-50 mt-1">&gt;50%</div>
+                  <p class="text-xs text-sand-200/80 mt-1">Regional mangroves &amp; lowland peat forests degraded since 1980</p>
+                </button>
+              </div>
+
+              <!-- Dynamic Metric Insight Box -->
+              <div id="heroMetricDetail" class="mt-4 p-4 rounded-xl bg-forest-950/90 border border-forest-800 text-xs sm:text-sm text-sand-100 leading-relaxed">
+                <strong class="text-terracotta-500 block mb-1">WWF Living Planet Index (Asia-Pacific):</strong>
+                Monitored populations of mammals, birds, amphibians, reptiles, and fish across the Asia-Pacific declined by an average of 60% between 1970 and 2020, with freshwater species suffering the steepest drop at over 80%.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE REGIONAL HOTSPOT EXPLORER -->
+    <section id="hotspots" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Biogeographic Crisis Zones</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-950 mt-1">Asia-Pacific Biodiversity Hotspot Explorer</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+            Filter by ecosystem biome or select a hotspot pin on the interactive regional map to inspect endemic wildlife, primary pressures, and active conservation victories.
+          </p>
+        </div>
+
+        <!-- Ecosystem Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Hotspots by Ecosystem">
+          <button onclick="filterHotspots('All')" data-filter="All" class="hotspot-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-sand-50 shadow-sm transition">
+            All Ecosystems
+          </button>
+          <button onclick="filterHotspots('Tropical Forests')" data-filter="Tropical Forests" class="hotspot-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-forest-900 hover:bg-sand-200 transition">
+            Tropical Forests
+          </button>
+          <button onclick="filterHotspots('Marine & Coral Reefs')" data-filter="Marine & Coral Reefs" class="hotspot-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-forest-900 hover:bg-sand-200 transition">
+            Marine &amp; Coral Reefs
+          </button>
+          <button onclick="filterHotspots('Freshwater & Wetlands')" data-filter="Freshwater & Wetlands" class="hotspot-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-forest-900 hover:bg-sand-200 transition">
+            Freshwater &amp; Wetlands
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Stylized Interactive Regional Map + Hotspot Cards -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Interactive SVG Stylized Basin Map -->
+          <div class="relative rounded-2xl bg-forest-950 border border-forest-800 p-4 sm:p-6 overflow-hidden shadow-lg">
+            <div class="flex items-center justify-between text-xs text-sand-300 mb-3">
+              <span class="font-semibold uppercase tracking-wider">Interactive Asia-Pacific Basin Map</span>
+              <span>Select a marker to inspect</span>
+            </div>
+
+            <div class="relative w-full aspect-[16/10] bg-[#0c2721] rounded-xl border border-forest-800/80 overflow-hidden">
+              <!-- Stylized Landmasses SVG -->
+              <svg viewBox="0 0 800 500" class="w-full h-full" aria-label="Stylized map of Asia-Pacific Biodiversity Hotspots">
+                <!-- Latitude/Longitude Grid -->
+                <g stroke="#184435" stroke-width="1" stroke-dasharray="4 4">
+                  <line x1="0" y1="125" x2="800" y2="125" />
+                  <line x1="0" y1="250" x2="800" y2="250" />
+                  <line x1="0" y1="375" x2="800" y2="375" />
+                  <line x1="200" y1="0" x2="200" y2="500" />
+                  <line x1="400" y1="0" x2="400" y2="500" />
+                  <line x1="600" y1="0" x2="600" y2="500" />
+                </g>
+
+                <!-- Stylized Continental & Island Silhouettes -->
+                <!-- South Asia / Western Ghats -->
+                <path d="M90,90 L185,95 L205,165 L155,255 L125,245 L100,160 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- Sri Lanka -->
+                <ellipse cx="166" cy="264" rx="8" ry="12" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- Mainland SE Asia / Indo-Burma -->
+                <path d="M210,85 L340,80 L365,155 L325,215 L295,245 L270,210 L240,175 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- Sundaland (Sumatra, Borneo, Java, Malay Peninsula) -->
+                <path d="M275,248 L305,275 L345,310 L325,330 L265,275 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <path d="M365,255 L425,245 L440,295 L385,310 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <path d="M335,342 L420,348 L422,360 L335,355 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- Philippines & Coral Triangle Archipelagos -->
+                <path d="M445,175 L470,180 L478,230 L452,235 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <path d="M455,275 L520,275 L560,305 L515,325 L460,305 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- New Guinea -->
+                <path d="M555,295 L635,305 L650,335 L575,330 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- Australia & Great Barrier Reef / Pacific Islands -->
+                <path d="M490,375 L615,368 L645,435 L580,475 L485,445 Z" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <!-- Pacific Island Arc -->
+                <circle cx="685" cy="335" r="7" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <circle cx="725" cy="365" r="8" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+                <circle cx="755" cy="320" r="6" fill="#1b4d3e" stroke="#2c7a60" stroke-width="1.5" />
+
+                <!-- Equator Label -->
+                <text x="16" y="244" fill="#5fa38a" font-size="11" font-family="Plus Jakarta Sans, sans-serif">EQUATOR (0°)</text>
+              </svg>
+
+              <!-- Interactive Hotspot Pins Overlaid on Map -->
+              <button onclick="selectHotspot('coral-triangle')" id="pin-coral-triangle" style="top: 53%; left: 58%;" class="hotspot-pin group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none" aria-label="Select The Coral Triangle">
+                <span class="hotspot-pulse absolute inset-0 rounded-full bg-terracotta-500"></span>
+                <span class="relative flex items-center justify-center w-7 h-7 rounded-full bg-terracotta-600 text-white text-xs font-bold border-2 border-sand-50 shadow-lg">1</span>
+                <span class="hidden sm:block absolute left-8 top-1/2 -translate-y-1/2 whitespace-nowrap bg-forest-950/95 text-sand-50 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-forest-700 shadow">Coral Triangle</span>
+              </button>
+
+              <button onclick="selectHotspot('sundaland')" id="pin-sundaland" style="top: 58%; left: 46%;" class="hotspot-pin group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none" aria-label="Select Sundaland and Borneo">
+                <span class="relative flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-forest-950 text-xs font-bold border-2 border-sand-50 shadow-lg">2</span>
+                <span class="hidden sm:block absolute right-8 top-1/2 -translate-y-1/2 whitespace-nowrap bg-forest-950/95 text-sand-50 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-forest-700 shadow">Sundaland &amp; Borneo</span>
+              </button>
+
+              <button onclick="selectHotspot('indo-burma')" id="pin-indo-burma" style="top: 32%; left: 37%;" class="hotspot-pin group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none" aria-label="Select Indo-Burma and Mekong Basin">
+                <span class="relative flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-forest-950 text-xs font-bold border-2 border-sand-50 shadow-lg">3</span>
+                <span class="hidden sm:block absolute left-8 top-1/2 -translate-y-1/2 whitespace-nowrap bg-forest-950/95 text-sand-50 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-forest-700 shadow">Indo-Burma &amp; Mekong</span>
+              </button>
+
+              <button onclick="selectHotspot('western-ghats')" id="pin-western-ghats" style="top: 43%; left: 17%;" class="hotspot-pin group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none" aria-label="Select Western Ghats and Sri Lanka">
+                <span class="relative flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-forest-950 text-xs font-bold border-2 border-sand-50 shadow-lg">4</span>
+                <span class="hidden sm:block absolute left-8 top-1/2 -translate-y-1/2 whitespace-nowrap bg-forest-950/95 text-sand-50 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-forest-700 shadow">Western Ghats</span>
+              </button>
+
+              <button onclick="selectHotspot('pacific-reef')" id="pin-pacific-reef" style="top: 74%; left: 82%;" class="hotspot-pin group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none" aria-label="Select Pacific Islands and Great Barrier Reef">
+                <span class="relative flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-forest-950 text-xs font-bold border-2 border-sand-50 shadow-lg">5</span>
+                <span class="hidden sm:block absolute right-8 top-1/2 -translate-y-1/2 whitespace-nowrap bg-forest-950/95 text-sand-50 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-forest-700 shadow">Pacific &amp; GBR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filterable Hotspot Selector Cards -->
+          <div id="hotspotCardsList" class="grid sm:grid-cols-2 gap-3">
+            <!-- Populated dynamically via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Right: Rich Hotspot Profile Detail Panel -->
+        <article id="hotspotDetailPanel" class="lg:col-span-5 bg-white border border-sand-200 rounded-2xl p-6 sm:p-8 shadow-sm sticky top-24">
+          <!-- Populated dynamically via JavaScript -->
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DRIVERS OF BIODIVERSITY LOSS & POLICY SIMULATOR -->
+    <section id="drivers" class="py-16 lg:py-24 bg-sand-100/80 border-y border-sand-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Ecological Pressures &amp; Projections</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-950 mt-1">Primary Drivers of Loss &amp; Policy Impact Simulator</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            According to IPBES Asia-Pacific assessments, four interlocking human pressures accelerate species extinction. Inspect the driver breakdown below and adjust conservation policy levers to model 2030–2050 recovery outcomes.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Interactive SVG Donut & Bar Breakdown -->
+          <div class="lg:col-span-6 bg-white border border-sand-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-forest-950">Share of Regional Biodiversity Pressure</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sand-100 text-forest-900">IPBES / WWF Data</span>
+              </div>
+
+              <!-- SVG Donut Visualization + Legend -->
+              <div class="grid sm:grid-cols-12 gap-6 items-center my-4">
+                <div class="sm:col-span-5 flex justify-center">
+                  <svg viewBox="0 0 180 180" class="w-44 h-44 -rotate-90" aria-label="Drivers of Biodiversity Loss Donut Chart">
+                    <!-- Circumference = 2 * pi * 68 = 427.25 -->
+                    <circle cx="90" cy="90" r="68" fill="transparent" stroke="#f4efe6" stroke-width="22" />
+                    <!-- Segment 1: 42% Land-Use Change (179.4) -->
+                    <circle cx="90" cy="90" r="68" fill="transparent" stroke="#c84b31" stroke-width="22"
+                      stroke-dasharray="179.4 427.25" stroke-dashoffset="0" class="transition-all duration-500" />
+                    <!-- Segment 2: 27% Overexploitation (115.4) -->
+                    <circle cx="90" cy="90" r="68" fill="transparent" stroke="#d97706" stroke-width="22"
+                      stroke-dasharray="115.4 427.25" stroke-dashoffset="-179.4" class="transition-all duration-500" />
+                    <!-- Segment 3: 18% Climate Change (76.9) -->
+                    <circle cx="90" cy="90" r="68" fill="transparent" stroke="#215c48" stroke-width="22"
+                      stroke-dasharray="76.9 427.25" stroke-dashoffset="-294.8" class="transition-all duration-500" />
+                    <!-- Segment 4: 13% Pollution & Invasives (55.5) -->
+                    <circle cx="90" cy="90" r="68" fill="transparent" stroke="#475569" stroke-width="22"
+                      stroke-dasharray="55.5 427.25" stroke-dashoffset="-371.7" class="transition-all duration-500" />
+                  </svg>
+                </div>
+
+                <div class="sm:col-span-7 space-y-3">
+                  <button onclick="selectDriver(0)" class="driver-row w-full text-left p-3 rounded-xl border border-terracotta-500 bg-terracotta-100/40 transition">
+                    <div class="flex items-center justify-between text-sm font-bold text-forest-950">
+                      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-terracotta-600"></span>Land-Use &amp; Deforestation</span>
+                      <span>42%</span>
+                    </div>
+                    <div class="w-full bg-sand-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                      <div class="bg-terracotta-600 h-full rounded-full" style="width: 42%"></div>
+                    </div>
+                  </button>
+
+                  <button onclick="selectDriver(1)" class="driver-row w-full text-left p-3 rounded-xl border border-sand-200 hover:border-amber-500 transition">
+                    <div class="flex items-center justify-between text-sm font-bold text-forest-950">
+                      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amberalert-500"></span>Overexploitation &amp; Trade</span>
+                      <span>27%</span>
+                    </div>
+                    <div class="w-full bg-sand-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                      <div class="bg-amberalert-500 h-full rounded-full" style="width: 27%"></div>
+                    </div>
+                  </button>
+
+                  <button onclick="selectDriver(2)" class="driver-row w-full text-left p-3 rounded-xl border border-sand-200 hover:border-forest-700 transition">
+                    <div class="flex items-center justify-between text-sm font-bold text-forest-950">
+                      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-forest-700"></span>Climate &amp; Ocean Warming</span>
+                      <span>18%</span>
+                    </div>
+                    <div class="w-full bg-sand-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                      <div class="bg-forest-700 h-full rounded-full" style="width: 18%"></div>
+                    </div>
+                  </button>
+
+                  <button onclick="selectDriver(3)" class="driver-row w-full text-left p-3 rounded-xl border border-sand-200 hover:border-slate-600 transition">
+                    <div class="flex items-center justify-between text-sm font-bold text-forest-950">
+                      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-600"></span>Pollution &amp; Invasives</span>
+                      <span>13%</span>
+                    </div>
+                    <div class="w-full bg-sand-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                      <div class="bg-slate-600 h-full rounded-full" style="width: 13%"></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Driver Deep-Dive Box -->
+            <div id="driverDetailBox" class="mt-4 p-4 rounded-xl bg-sand-50 border border-sand-200 text-sm text-slate-700 leading-relaxed">
+              <strong class="text-forest-950 block mb-1">Land-Use Change &amp; Deforestation (42%):</strong>
+              Agricultural expansion for monoculture plantations (palm oil, rubber, pulpwood), infrastructure corridors, and rapid coastal urbanization remain the #1 driver of terrestrial habitat fragmentation across Southeast Asia.
+            </div>
+          </div>
+
+          <!-- Right: Interactive Policy & Conservation Impact Simulator -->
+          <div class="lg:col-span-6 bg-forest-950 text-sand-50 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Interactive Scenario Model</span>
+                <div class="flex gap-1.5">
+                  <button onclick="setPresetScenario('bau')" class="px-2.5 py-1 rounded-lg bg-forest-800 hover:bg-forest-700 text-[11px] font-semibold text-sand-100 transition">Business as Usual</button>
+                  <button onclick="setPresetScenario('30x30')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[11px] font-semibold text-white transition">30x30 Target</button>
+                </div>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-bold text-sand-50">Simulate Conservation Intervention</h3>
+              <p class="text-xs sm:text-sm text-sand-200/80 mt-1.5">
+                Adjust protected area coverage and policy enforcement to project Asia-Pacific ecosystem integrity and species survival by 2050.
+              </p>
+
+              <!-- Interactive Sliders & Toggles -->
+              <div class="space-y-5 mt-6">
+                <!-- Slider 1: Protected Areas (30x30) -->
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <label for="protectedAreaSlider" class="text-sand-100">Protected Land &amp; Marine Areas (30x30 Target)</label>
+                    <span id="protectedAreaVal" class="text-amber-300 font-bold">17%</span>
+                  </div>
+                  <input id="protectedAreaSlider" type="range" min="10" max="35" value="17" oninput="updateSimulation()" class="w-full" />
+                  <div class="flex justify-between text-[11px] text-sand-300/70 mt-1">
+                    <span>10% (Weak)</span>
+                    <span>17% (Current Baseline)</span>
+                    <span>30%+ (Kunming-Montreal)</span>
+                  </div>
+                </div>
+
+                <!-- Policy Toggle Switches -->
+                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl bg-forest-900/90 border border-forest-800 cursor-pointer hover:border-forest-600 transition">
+                    <input id="toggleDeforestation" type="checkbox" onchange="updateSimulation()" class="mt-0.5 w-4 h-4 accent-emerald-500 rounded" />
+                    <div>
+                      <span class="text-xs font-bold text-sand-50 block">Zero-Deforestation Supply Chains</span>
+                      <span class="text-[11px] text-sand-300">Halts primary forest &amp; peatland clearing</span>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl bg-forest-900/90 border border-forest-800 cursor-pointer hover:border-forest-600 transition">
+                    <input id="toggleFisheries" type="checkbox" onchange="updateSimulation()" class="mt-0.5 w-4 h-4 accent-emerald-500 rounded" />
+                    <div>
+                      <span class="text-xs font-bold text-sand-50 block">Science-Based Reef &amp; Fishery Quotas</span>
+                      <span class="text-[11px] text-sand-300">Eliminates IUU fishing &amp; bottom trawling</span>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl bg-forest-900/90 border border-forest-800 cursor-pointer hover:border-forest-600 transition">
+                    <input id="toggleIndigenous" type="checkbox" onchange="updateSimulation()" class="mt-0.5 w-4 h-4 accent-emerald-500 rounded" />
+                    <div>
+                      <span class="text-xs font-bold text-sand-50 block">Indigenous Land Tenure Rights</span>
+                      <span class="text-[11px] text-sand-300">Empowers local forest &amp; coastal stewards</span>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl bg-forest-900/90 border border-forest-800 cursor-pointer hover:border-forest-600 transition">
+                    <input id="toggleClimate" type="checkbox" onchange="updateSimulation()" class="mt-0.5 w-4 h-4 accent-emerald-500 rounded" />
+                    <div>
+                      <span class="text-xs font-bold text-sand-50 block">1.5°C Decarbonization Pathway</span>
+                      <span class="text-[11px] text-sand-300">Prevents severe mass coral bleaching</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Projected 2050 Outcome Gauges -->
+            <div class="mt-6 pt-5 border-t border-forest-800">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sand-300">2050 Projected Outcome</span>
+                <span id="simTrajectoryBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-terracotta-600/30 text-terracotta-500 border border-terracotta-500/40">
+                  Critical Decline Trajectory
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-forest-900 border border-forest-800">
+                  <span class="text-[11px] text-sand-300 block">Habitat Integrity</span>
+                  <strong id="simHabitatScore" class="font-editorial text-2xl font-bold text-terracotta-500">41%</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-forest-900 border border-forest-800">
+                  <span class="text-[11px] text-sand-300 block">Species Survival</span>
+                  <strong id="simSpeciesScore" class="font-editorial text-2xl font-bold text-amber-400">54%</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-forest-900 border border-forest-800">
+                  <span class="text-[11px] text-sand-300 block">Coral Resilience</span>
+                  <strong id="simCoralScore" class="font-editorial text-2xl font-bold text-terracotta-500">22%</strong>
+                </div>
+              </div>
+              <p id="simNarrative" class="text-xs text-sand-200/90 mt-3 leading-relaxed">
+                Under current baseline policies, severe forest fragmentation and ocean warming will push over 35% of endemic Asia-Pacific vertebrates toward functional extinction by 2050.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FLAGSHIP THREATENED SPECIES SPOTLIGHT -->
+    <section id="species" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">IUCN Red List Profiles</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-950 mt-1">Flagship Threatened Species of the Asia-Pacific</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+            Iconic endemic species across rainforest canopies, mighty river basins, and tropical coral reefs face acute population declines. Filter by IUCN conservation status.
+          </p>
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Species by Conservation Status">
+          <button onclick="filterSpecies('All')" data-status="All" class="species-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-sand-50 transition">
+            All Species (6)
+          </button>
+          <button onclick="filterSpecies('Critically Endangered')" data-status="Critically Endangered" class="species-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-100 text-terracotta-600 hover:bg-terracotta-600 hover:text-white transition">
+            Critically Endangered
+          </button>
+          <button onclick="filterSpecies('Endangered')" data-status="Endangered" class="species-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amberalert-100 text-amberalert-600 hover:bg-amberalert-500 hover:text-white transition">
+            Endangered
+          </button>
+          <button onclick="filterSpecies('Vulnerable')" data-status="Vulnerable" class="species-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-200 text-forest-900 hover:bg-forest-800 hover:text-white transition">
+            Vulnerable
+          </button>
+        </div>
+      </div>
+
+      <!-- Species Cards Grid -->
+      <div id="speciesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- 5. SOLUTIONS, POLICY & INTERACTIVE ACTION HUB -->
+    <section id="solutions" class="py-16 lg:py-24 bg-forest-900 text-sand-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Pathways to Recovery</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-sand-50 mt-1">Regional Conservation Frameworks &amp; Citizen Action Hub</h2>
+          <p class="text-sand-200/85 mt-2 text-sm sm:text-base">
+            Bending the curve of biodiversity loss requires coordinated regional governance alongside everyday sustainable choices.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: 4 Regional Initiatives -->
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <div class="p-6 rounded-2xl bg-forest-950/90 border border-forest-800">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center font-editorial font-bold text-lg mb-4">01</div>
+              <h3 class="text-xl font-bold text-sand-50">Kunming-Montreal 30x30 Target</h3>
+              <p class="text-xs sm:text-sm text-sand-200/80 mt-2 leading-relaxed">
+                Over 190 nations committed to effectively conserving at least 30% of terrestrial, inland water, and marine areas by 2030 while restoring 30% of degraded ecosystems.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-forest-950/90 border border-forest-800">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center font-editorial font-bold text-lg mb-4">02</div>
+              <h3 class="text-xl font-bold text-sand-50">ASEAN Centre for Biodiversity</h3>
+              <p class="text-xs sm:text-sm text-sand-200/80 mt-2 leading-relaxed">
+                Coordinates ASEAN Heritage Parks across Southeast Asia, combating illegal wildlife trafficking and harmonizing transboundary forest and wetland protection.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-forest-950/90 border border-forest-800">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 text-teal-300 flex items-center justify-center font-editorial font-bold text-lg mb-4">03</div>
+              <h3 class="text-xl font-bold text-sand-50">Community Mangrove Restoration</h3>
+              <p class="text-xs sm:text-sm text-sand-200/80 mt-2 leading-relaxed">
+                Coastal villages across Indonesia, the Philippines, and Vietnam are rehabilitating blue-carbon mangrove belts—buffering typhoons and rebuilding fish nurseries.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-forest-950/90 border border-forest-800">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-500/15 border border-terracotta-500/30 text-terracotta-500 flex items-center justify-center font-editorial font-bold text-lg mb-4">04</div>
+              <h3 class="text-xl font-bold text-sand-50">Sustainable Seafood &amp; Reef MPAs</h3>
+              <p class="text-xs sm:text-sm text-sand-200/80 mt-2 leading-relaxed">
+                Locally Managed Marine Areas (LMMAs) in the Pacific and Coral Triangle restore reef fish biomass up to 3x within five years of no-take zone enforcement.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Conservation Action Checklist -->
+          <div class="lg:col-span-5 bg-sand-50 text-slatecharcoal rounded-2xl p-6 sm:p-8 shadow-xl border border-sand-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-forest-700">Personal Impact Tracker</span>
+              <span id="pledgeCounter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest-100 text-forest-900">0 / 5 Actions Selected</span>
+            </div>
+            <h3 class="text-2xl font-bold text-forest-950">Your Conservation Action Checklist</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-5">
+              Select the actions you commit to supporting and generate a shareable conservation pledge summary.
+            </p>
+
+            <div class="space-y-2.5" id="pledgeChecklist">
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-sand-200 hover:border-forest-700 cursor-pointer transition">
+                <input type="checkbox" value="Choose deforestation-free & certified sustainable palm oil / timber products" onchange="updatePledgeScore()" class="pledge-checkbox mt-0.5 w-4 h-4 accent-forest-800 rounded" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Choose deforestation-free &amp; certified sustainable palm oil and timber products</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-sand-200 hover:border-forest-700 cursor-pointer transition">
+                <input type="checkbox" value="Avoid single-use plastics that enter Asia-Pacific river & marine ecosystems" onchange="updatePledgeScore()" class="pledge-checkbox mt-0.5 w-4 h-4 accent-forest-800 rounded" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Eliminate single-use plastics that enter Asia-Pacific rivers and coastal reefs</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-sand-200 hover:border-forest-700 cursor-pointer transition">
+                <input type="checkbox" value="Support traceable, sustainably caught seafood & respect seasonal fishing bans" onchange="updatePledgeScore()" class="pledge-checkbox mt-0.5 w-4 h-4 accent-forest-800 rounded" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Support traceable, sustainably caught seafood &amp; seasonal fishing closures</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-sand-200 hover:border-forest-700 cursor-pointer transition">
+                <input type="checkbox" value="Never purchase exotic wildlife pets, pangolin products, or marine curio souvenirs" onchange="updatePledgeScore()" class="pledge-checkbox mt-0.5 w-4 h-4 accent-forest-800 rounded" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Reject illegal wildlife trade, exotic pets, and coral/shell souvenirs</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-sand-200 hover:border-forest-700 cursor-pointer transition">
+                <input type="checkbox" value="Support local mangrove planting, native reforestation & citizen science monitoring" onchange="updatePledgeScore()" class="pledge-checkbox mt-0.5 w-4 h-4 accent-forest-800 rounded" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Participate in native tree/mangrove restoration &amp; citizen science reporting</span>
+              </label>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-5">
+              <div class="flex justify-between text-xs font-semibold text-forest-900 mb-1">
+                <span>Stewardship Impact Level</span>
+                <span id="pledgeTierLabel">Getting Started</span>
+              </div>
+              <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden">
+                <div id="pledgeProgressBar" class="h-full bg-forest-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <button onclick="copyPledgeSummary()" class="flex-1 px-4 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-sand-50 text-xs sm:text-sm font-semibold transition shadow-sm">
+                Copy My Conservation Pledge
+              </button>
+            </div>
+            <p id="pledgeFeedback" class="hidden mt-2.5 text-xs font-semibold text-forest-700 bg-forest-100 px-3 py-2 rounded-lg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEMANTIC FOOTER -->
+  <footer class="bg-forest-950 text-sand-200 border-t border-forest-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-forest-800">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-forest-800 text-amber-300 flex items-center justify-center font-editorial font-bold">AB</div>
+            <span class="font-editorial text-xl font-bold text-sand-50">APAC BioWatch Observatory</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-300/80 leading-relaxed">
+            An open-access educational resource synthesized from IPBES Regional Assessments, the IUCN Red List of Threatened Species, WWF Living Planet Reports, and the Kunming-Montreal Global Biodiversity Framework.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-xs sm:text-sm">
+          <h4 class="font-bold text-sand-50 uppercase tracking-wider text-xs mb-2">Section Index</h4>
+          <ul class="space-y-1.5 text-sand-300">
+            <li><a href="#overview" class="hover:text-amber-300 transition">1. Regional Crisis Overview &amp; Metrics</a></li>
+            <li><a href="#hotspots" class="hover:text-amber-300 transition">2. Interactive Biodiversity Hotspot Explorer</a></li>
+            <li><a href="#drivers" class="hover:text-amber-300 transition">3. Drivers of Loss &amp; 30x30 Policy Simulator</a></li>
+            <li><a href="#species" class="hover:text-amber-300 transition">4. Flagship Threatened Species Profiles</a></li>
+            <li><a href="#solutions" class="hover:text-amber-300 transition">5. Conservation Frameworks &amp; Action Hub</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-bold text-sand-50 uppercase tracking-wider text-xs">Global 30x30 Goal</h4>
+          <p class="text-xs text-sand-300/80 leading-relaxed">
+            Dedicated to raising awareness for the protection of 30% of Earth's lands, inland waters, and oceans by 2030 across the Asia-Pacific.
+          </p>
+          <a href="#solutions" class="inline-block text-center w-full px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-xs transition">
+            Make a Conservation Pledge
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand-300/70">
+        <p>© 2026 APAC BioWatch Educational Initiative. Open-source educational content.</p>
+        <p>Asia-Pacific Conservation &amp; Ecosystem Observatory</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE APPLICATION SCRIPT -->
+  <script>
+    // --- 1. HERO METRICS INTERACTIVE DATA ---
+    const heroMetricsData = [
+      {
+        title: "WWF Living Planet Index (Asia-Pacific):",
+        text: "Monitored populations of mammals, birds, amphibians, reptiles, and fish across the Asia-Pacific declined by an average of 60% between 1970 and 2020, with freshwater species suffering the steepest drop at over 80%."
+      },
+      {
+        title: "IUCN Red List Regional Assessment:",
+        text: "More than 15,400 Asia-Pacific plant and animal species are officially categorized as Vulnerable, Endangered, or Critically Endangered—driven by rapid lowland forest clearing and unsustainable wildlife harvesting."
+      },
+      {
+        title: "The Coral Triangle Marine Epicenter:",
+        text: "Covering 6 million sq km across Indonesia, Malaysia, Papua New Guinea, the Philippines, Solomon Islands, and Timor-Leste, this marine region holds 76% of all known coral species and 37% of reef fish species."
+      },
+      {
+        title: "Coastal Mangrove & Peatland Depletion:",
+        text: "Over half of the region's mangroves and tropical peat swamp forests have been cleared or drained since 1980 for aquaculture and plantations, releasing gigatons of stored blue carbon and removing storm buffers."
+      }
+    ];
+
+    function selectHeroMetric(index) {
+      const buttons = document.querySelectorAll('.hero-metric-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.remove('bg-forest-950/60', 'border-transparent');
+          btn.classList.add('bg-forest-950/90', 'border-terracotta-500');
+        } else {
+          btn.classList.remove('bg-forest-950/90', 'border-terracotta-500');
+          btn.classList.add('bg-forest-950/60', 'border-transparent');
+        }
+      });
+
+      const detailBox = document.getElementById('heroMetricDetail');
+      detailBox.innerHTML = `<strong class="text-amber-300 block mb-1">${heroMetricsData[index].title}</strong>${heroMetricsData[index].text}`;
+    }
+
+    // --- 2. REGIONAL HOTSPOT EXPLORER DATA & LOGIC ---
+    const hotspotsData = [
+      {
+        id: 'coral-triangle',
+        number: 1,
+        name: 'The Coral Triangle',
+        countries: 'Philippines, Indonesia, Malaysia, PNG, Solomon Islands, Timor-Leste',
+        biome: 'Marine & Coral Reefs',
+        status: 'Critical Marine Threat',
+        statusColor: 'bg-terracotta-100 text-terracotta-600',
+        endemicHighlight: '600+ reef-building coral species, 2,000+ reef fish species, 6 of 7 marine turtle species',
+        summary: 'Known as the "Amazon of the Seas," the Coral Triangle sustains the livelihoods and food security of over 120 million coastal people while harboring the highest marine biodiversity on Earth.',
+        threats: [
+          'Destructive blast & cyanide fishing alongside industrial overfishing',
+          'Marine heatwaves triggering recurrent mass coral bleaching',
+          'Coastal runoff, sedimentation, and marine plastic pollution'
+        ],
+        conservationWin: 'Over 1,900 Marine Protected Areas (MPAs) established under the Coral Triangle Initiative (CTI-CFF), boosting local reef fish biomass in community-managed no-take zones.'
+      },
+      {
+        id: 'sundaland',
+        number: 2,
+        name: 'Sundaland & Borneo Rainforests',
+        countries: 'Indonesia (Sumatra, Borneo, Java), Malaysia, Brunei, Singapore',
+        biome: 'Tropical Forests',
+        status: 'Severe Habitat Loss (<10% Primary Forest Left)',
+        statusColor: 'bg-terracotta-100 text-terracotta-600',
+        endemicHighlight: 'Bornean & Sumatran Orangutans, Sunda Pangolin, Rafflesia arnoldii, Proboscis Monkey',
+        summary: 'Ancient dipterocarp rainforests and carbon-dense peat swamps of Sundaland house extraordinary endemism, yet lowland forests have experienced some of the fastest deforestation rates globally.',
+        threats: [
+          'Large-scale conversion to oil palm, rubber, and pulpwood plantations',
+          'Peatland drainage causing catastrophic dry-season wildfires and haze',
+          'Illegal logging and road fragmentation into intact forest cores'
+        ],
+        conservationWin: 'Heart of Borneo tri-national conservation declaration (220,000 sq km) and Indonesia’s permanent moratorium on primary forest and peatland clearing have slowed deforestation by over 60% since 2016.'
+      },
+      {
+        id: 'indo-burma',
+        number: 3,
+        name: 'Indo-Burma & Mekong River Basin',
+        countries: 'Vietnam, Cambodia, Laos, Thailand, Myanmar, Southern China',
+        biome: 'Freshwater & Wetlands',
+        status: 'Acute Freshwater & Poaching Crisis',
+        statusColor: 'bg-amberalert-100 text-amberalert-600',
+        endemicHighlight: 'Irrawaddy Dolphin, Mekong Giant Catfish, Saola, Siamese Crocodile, Giant Ibis',
+        summary: 'Centered on the Mekong and Tonle Sap floodplain—the world’s most productive inland fishery—Indo-Burma supports 60 million people and extraordinary freshwater mega-fauna.',
+        threats: [
+          'Mainstream hydropower dams blocking fish migration and sediment flow',
+          'Snaring crisis emptying forests of ground-dwelling mammals and birds',
+          'Wetland drainage and sand mining destabilizing riverbanks'
+        ],
+        conservationWin: 'Community fish conservation zones in Laos and Cambodia and transboundary Mekong dolphin protection patrols have stabilized critical riverine habitats.'
+      },
+      {
+        id: 'western-ghats',
+        number: 4,
+        name: 'Western Ghats & Sri Lanka',
+        countries: 'India (Western Escarpment) & Sri Lanka',
+        biome: 'Tropical Forests',
+        status: 'High Endemism Under Pressure',
+        statusColor: 'bg-amberalert-100 text-amberalert-600',
+        endemicHighlight: 'Lion-tailed Macaque, Nilgiri Tahr, Purple Frog, Sri Lankan Leopard, 325+ threatened flora',
+        summary: 'This monsoon-catching mountain chain acts as a vital water tower for peninsular India and Sri Lanka, harboring evolutionary relict species isolated for millions of years.',
+        threats: [
+          'Encroachment from tea, coffee, and spice monocultures',
+          'Human-wildlife conflict as elephant and leopard corridors narrow',
+          'Linear infrastructure (highways and railways) slicing through forest reserves'
+        ],
+        conservationWin: 'UNESCO World Heritage designation across 39 protected sites and citizen-led amphibian monitoring networks have discovered dozens of new endemic frog species.'
+      },
+      {
+        id: 'pacific-reef',
+        number: 5,
+        name: 'Pacific Island Ecosystems & Great Barrier Reef',
+        countries: 'Australia, Fiji, Palau, Vanuatu, Samoa, Micronesia',
+        biome: 'Marine & Coral Reefs',
+        status: 'Climate & Invasive Species Vulnerability',
+        statusColor: 'bg-terracotta-100 text-terracotta-600',
+        endemicHighlight: 'Dugong, Hawksbill Turtle, Crown-of-Thorns reef fauna, endemic Pacific honeyeaters & iguanas',
+        summary: 'Isolated oceanic islands and the 2,300 km Great Barrier Reef harbor unique evolutionary radiations that are disproportionately exposed to sea-level rise and ocean acidification.',
+        threats: [
+          'Frequent marine heatwaves causing back-to-back coral bleaching events',
+          'Invasive predators (rats, feral cats, brown tree snakes) decimating island birds',
+          'Sea-level rise salinizing coastal freshwater lenses and nesting beaches'
+        ],
+        conservationWin: 'Palau National Marine Sanctuary (protecting 80% of its EEZ) and Pacific invasive species eradication programs have restored dozens of seabird islands.'
+      }
+    ];
+
+    let activeHotspotId = 'coral-triangle';
+    let activeBiomeFilter = 'All';
+
+    function filterHotspots(biome) {
+      activeBiomeFilter = biome;
+
+      // Update filter button UI
+      document.querySelectorAll('.hotspot-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === biome) {
+          btn.classList.remove('bg-sand-100', 'text-forest-900');
+          btn.classList.add('bg-forest-900', 'text-sand-50');
+        } else {
+          btn.classList.remove('bg-forest-900', 'text-sand-50');
+          btn.classList.add('bg-sand-100', 'text-forest-900');
+        }
+      });
+
+      const filtered = biome === 'All'
+        ? hotspotsData
+        : hotspotsData.filter(h => h.biome === biome);
+
+      if (filtered.length > 0 && !filtered.some(h => h.id === activeHotspotId)) {
+        activeHotspotId = filtered[0].id;
+      }
+
+      renderHotspotCards(filtered);
+      renderHotspotDetail(activeHotspotId);
+    }
+
+    function selectHotspot(id) {
+      activeHotspotId = id;
+      const filtered = activeBiomeFilter === 'All'
+        ? hotspotsData
+        : hotspotsData.filter(h => h.biome === activeBiomeFilter);
+      renderHotspotCards(filtered);
+      renderHotspotDetail(id);
+    }
+
+    function renderHotspotCards(list) {
+      const container = document.getElementById('hotspotCardsList');
+      container.innerHTML = list.map(h => {
+        const isSelected = h.id === activeHotspotId;
+        return `
+          <button onclick="selectHotspot('${h.id}')" class="text-left p-4 rounded-2xl border transition ${isSelected ? 'bg-forest-900 text-sand-50 border-forest-900 shadow-md' : 'bg-white text-slatecharcoal border-sand-200 hover:border-forest-700'}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider ${isSelected ? 'text-amber-300' : 'text-forest-700'}">#${h.number} · ${h.biome}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${isSelected ? 'bg-terracotta-500' : 'bg-sand-300'}"></span>
+            </div>
+            <h3 class="font-editorial text-lg font-bold leading-snug">${h.name}</h3>
+            <p class="text-xs mt-1 line-clamp-1 ${isSelected ? 'text-sand-200/80' : 'text-slate-500'}">${h.countries}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Update map pin highlight
+      document.querySelectorAll('.hotspot-pin').forEach(pin => {
+        const dot = pin.querySelector('span:not(.hotspot-pulse)');
+        if (pin.id === `pin-${activeHotspotId}`) {
+          dot.classList.remove('bg-amber-500', 'text-forest-950');
+          dot.classList.add('bg-terracotta-600', 'text-white', 'scale-110');
+        } else {
+          dot.classList.remove('bg-terracotta-600', 'text-white', 'scale-110');
+          dot.classList.add('bg-amber-500', 'text-forest-950');
+        }
+      });
+    }
+
+    function renderHotspotDetail(id) {
+      const h = hotspotsData.find(item => item.id === id) || hotspotsData[0];
+      const panel = document.getElementById('hotspotDetailPanel');
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-700">${h.biome}</span>
+          <span class="text-xs font-bold px-3 py-1 rounded-full ${h.statusColor}">${h.status}</span>
+        </div>
+
+        <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-forest-950">${h.name}</h3>
+        <p class="text-xs font-semibold text-slate-500 mt-1">${h.countries}</p>
+
+        <p class="text-sm text-slate-700 leading-relaxed mt-4">${h.summary}</p>
+
+        <div class="mt-5 p-4 rounded-xl bg-sand-50 border border-sand-200">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-forest-800 block mb-1">Key Endemic &amp; Flagship Taxa</span>
+          <p class="text-xs sm:text-sm font-medium text-forest-950">${h.endemicHighlight}</p>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-terracotta-600 mb-2">Primary Drivers of Degradation</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+            ${h.threats.map(t => `<li class="flex items-start gap-2"><span class="text-terracotta-600 font-bold">•</span><span>${t}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="mt-5 p-4 rounded-xl bg-forest-50 border border-forest-100">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-forest-800 block mb-1">Conservation Bright Spot</span>
+          <p class="text-xs sm:text-sm text-forest-950 leading-relaxed">${h.conservationWin}</p>
+        </div>
+      `;
+    }
+
+    // --- 3. DRIVERS & POLICY IMPACT SIMULATOR ---
+    const driversDetails = [
+      {
+        title: "Land-Use Change & Deforestation (42%):",
+        text: "Agricultural expansion for monoculture plantations (palm oil, rubber, pulpwood), infrastructure corridors, and rapid coastal urbanization remain the #1 driver of terrestrial habitat fragmentation across Southeast Asia."
+      },
+      {
+        title: "Overexploitation & Illegal Wildlife Trade (27%):",
+        text: "Industrial bottom-trawling, unregulated coastal overfishing, and organized trafficking of pangolins, timber, exotic birds, and marine turtles rapidly empty forests and reefs of keystone species."
+      },
+      {
+        title: "Climate Change & Ocean Warming (18%):",
+        text: "Rising sea surface temperatures trigger severe mass coral bleaching across the Coral Triangle and Great Barrier Reef, while altered monsoons and sea-level rise squeeze mountain and island species."
+      },
+      {
+        title: "Pollution & Invasive Alien Species (13%):",
+        text: "Asia-Pacific rivers carry over 70% of global ocean-bound plastic waste, compounding agricultural fertilizer runoff (coastal dead zones) and invasive predators on isolated Pacific islands."
+      }
+    ];
+
+    function selectDriver(idx) {
+      const rows = document.querySelectorAll('.driver-row');
+      rows.forEach((row, i) => {
+        if (i === idx) {
+          row.classList.add('border-terracotta-500', 'bg-terracotta-100/40');
+          row.classList.remove('border-sand-200');
+        } else {
+          row.classList.remove('border-terracotta-500', 'bg-terracotta-100/40');
+          row.classList.add('border-sand-200');
+        }
+      });
+      document.getElementById('driverDetailBox').innerHTML = `<strong class="text-forest-950 block mb-1">${driversDetails[idx].title}</strong>${driversDetails[idx].text}`;
+    }
+
+    function setPresetScenario(type) {
+      const slider = document.getElementById('protectedAreaSlider');
+      const d1 = document.getElementById('toggleDeforestation');
+      const d2 = document.getElementById('toggleFisheries');
+      const d3 = document.getElementById('toggleIndigenous');
+      const d4 = document.getElementById('toggleClimate');
+
+      if (type === 'bau') {
+        slider.value = 17;
+        d1.checked = false;
+        d2.checked = false;
+        d3.checked = false;
+        d4.checked = false;
+      } else {
+        slider.value = 30;
+        d1.checked = true;
+        d2.checked = true;
+        d3.checked = true;
+        d4.checked = true;
+      }
+      updateSimulation();
+    }
+
+    function updateSimulation() {
+      const pa = parseInt(document.getElementById('protectedAreaSlider').value, 10);
+      document.getElementById('protectedAreaVal').textContent = `${pa}%`;
+
+      const zeroDeforest = document.getElementById('toggleDeforestation').checked;
+      const smartFisheries = document.getElementById('toggleFisheries').checked;
+      const indigenousRights = document.getElementById('toggleIndigenous').checked;
+      const climateAction = document.getElementById('toggleClimate').checked;
+
+      // Calculate projected 2050 scores
+      let habitat = 24 + Math.round((pa - 10) * 1.0) + (zeroDeforest ? 16 : 0) + (indigenousRights ? 11 : 0) + (climateAction ? 6 : 0);
+      let species = 38 + Math.round((pa - 10) * 0.9) + (zeroDeforest ? 11 : 0) + (smartFisheries ? 10 : 0) + (indigenousRights ? 8 : 0) + (climateAction ? 7 : 0);
+      let coral = 12 + Math.round((pa - 10) * 0.6) + (smartFisheries ? 18 : 0) + (climateAction ? 34 : 0);
+
+      habitat = Math.min(94, Math.max(20, habitat));
+      species = Math.min(95, Math.max(30, species));
+      coral = Math.min(88, Math.max(10, coral));
+
+      const habEl = document.getElementById('simHabitatScore');
+      const spEl = document.getElementById('simSpeciesScore');
+      const corEl = document.getElementById('simCoralScore');
+      const badge = document.getElementById('simTrajectoryBadge');
+      const narrative = document.getElementById('simNarrative');
+
+      habEl.textContent = `${habitat}%`;
+      spEl.textContent = `${species}%`;
+      corEl.textContent = `${coral}%`;
+
+      const avg = (habitat + species + coral) / 3;
+
+      if (avg >= 72) {
+        badge.textContent = 'Nature-Positive Recovery (30x30 Aligned)';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        habEl.className = 'font-editorial text-2xl font-bold text-emerald-400';
+        spEl.className = 'font-editorial text-2xl font-bold text-emerald-400';
+        corEl.className = 'font-editorial text-2xl font-bold text-emerald-400';
+        narrative.textContent = 'Bending the curve: Full 30x30 protection paired with zero-deforestation supply chains, Indigenous governance, and 1.5°C climate action stabilizes biodiversity and restores coastal fisheries by 2050.';
+      } else if (avg >= 52) {
+        badge.textContent = 'Partial Stabilization Trajectory';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        habEl.className = 'font-editorial text-2xl font-bold text-amber-300';
+        spEl.className = 'font-editorial text-2xl font-bold text-amber-300';
+        corEl.className = 'font-editorial text-2xl font-bold text-amber-300';
+        narrative.textContent = 'Moderate progress: Expanding protected areas slows terrestrial species loss, but without rapid decarbonization and sustainable fishery enforcement, coral reefs remain highly vulnerable.';
+      } else {
+        badge.textContent = 'Critical Decline Trajectory';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-terracotta-600/30 text-terracotta-500 border border-terracotta-500/40';
+        habEl.className = 'font-editorial text-2xl font-bold text-terracotta-500';
+        spEl.className = 'font-editorial text-2xl font-bold text-amber-400';
+        corEl.className = 'font-editorial text-2xl font-bold text-terracotta-500';
+        narrative.textContent = 'Under current baseline policies, severe forest fragmentation and ocean warming will push over 35% of endemic Asia-Pacific vertebrates toward functional extinction by 2050.';
+      }
+    }
+
+    // --- 4. FLAGSHIP THREATENED SPECIES SPOTLIGHT ---
+    const speciesData = [
+      {
+        name: 'Philippine Eagle',
+        scientific: 'Pithecophaga jefferyi',
+        status: 'Critically Endangered',
+        population: '~400 breeding pairs left',
+        habitat: 'Dipterocarp rainforests of Mindanao, Luzon, Leyte & Samar',
+        threat: 'Lowland deforestation & shooting',
+        action: 'Community forest guard fellowships & captive breeding in Davao',
+        badgeStyle: 'bg-terracotta-100 text-terracotta-600 border-terracotta-500/30'
+      },
+      {
+        name: 'Sumatran Orangutan',
+        scientific: 'Pongo abelii',
+        status: 'Critically Endangered',
+        population: '~13,800 individuals',
+        habitat: 'Tropical rainforests of northern Sumatra (Leuser Ecosystem)',
+        threat: 'Oil palm conversion & road fragmentation',
+        action: 'Strict protection of the 2.6M-hectare Leuser Ecosystem & wildlife corridors',
+        badgeStyle: 'bg-terracotta-100 text-terracotta-600 border-terracotta-500/30'
+      },
+      {
+        name: 'Sunda Pangolin',
+        scientific: 'Manis javanica',
+        status: 'Critically Endangered',
+        population: 'Declining rapidly (>80% drop)',
+        habitat: 'Primary & secondary forests across Mainland SE Asia, Borneo & Java',
+        threat: 'Illegal international trafficking for scales & meat',
+        action: 'CITES Appendix I trade ban enforcement & anti-poaching sniffer dog units',
+        badgeStyle: 'bg-terracotta-100 text-terracotta-600 border-terracotta-500/30'
+      },
+      {
+        name: 'Saola (Asian Unicorn)',
+        scientific: 'Pseudoryx nghetinhensis',
+        status: 'Critically Endangered',
+        population: 'Fewer than 100 estimated',
+        habitat: 'Annamite Mountain forests along the Vietnam–Laos border',
+        threat: 'Indiscriminate wire snare traps in forest understories',
+        action: 'Forest guard snare-removal patrols removing >100,000 traps annually',
+        badgeStyle: 'bg-terracotta-100 text-terracotta-600 border-terracotta-500/30'
+      },
+      {
+        name: 'Irrawaddy Dolphin',
+        scientific: 'Orcaella brevirostris',
+        status: 'Endangered',
+        population: '<90 in Mekong River; ~7,000 coastal',
+        habitat: 'Mekong River, Ayeyarwady, Mahakam & coastal estuaries',
+        threat: 'Gillnet entanglement, dam flow alteration & mercury pollution',
+        action: 'River dolphin conservation zones banning gillnets in deep Mekong pools',
+        badgeStyle: 'bg-amberalert-100 text-amberalert-600 border-amberalert-500/30'
+      },
+      {
+        name: 'Hawksbill Sea Turtle',
+        scientific: 'Eretmochelys imbricata',
+        status: 'Critically Endangered',
+        population: 'Declining across Indo-Pacific',
+        habitat: 'Coral Triangle & Pacific coral reefs and sandy nesting beaches',
+        threat: 'Coral reef bleaching, plastic ingestion & tortoiseshell trade',
+        action: 'Nesting beach protection & satellite-tracked marine migration corridors',
+        badgeStyle: 'bg-terracotta-100 text-terracotta-600 border-terracotta-500/30'
+      }
+    ];
+
+    // Add one Vulnerable flagship so all 3 filter pills display rich items
+    speciesData.push({
+      name: 'Dugong (Sea Cow)',
+      scientific: 'Dugong dugon',
+      status: 'Vulnerable',
+      population: 'Fragmented coastal herds',
+      habitat: 'Shallow seagrass meadows of the Coral Triangle, Palau & Northern Australia',
+      threat: 'Seagrass bed destruction, boat strikes & fishing net bycatch',
+      action: 'Seagrass sanctuary zoning and Indigenous sea-ranger patrol programs',
+      badgeStyle: 'bg-sand-200 text-forest-900 border-sand-300'
+    });
+
+    function filterSpecies(status) {
+      document.querySelectorAll('.species-filter-btn').forEach(btn => {
+        if (btn.dataset.status === status) {
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-forest-900');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-2', 'ring-forest-900');
+        }
+      });
+
+      const list = status === 'All'
+        ? speciesData.slice(0, 6)
+        : speciesData.filter(s => s.status === status);
+
+      // Update "All Species" button label accurately
+      const allBtn = document.querySelector('.species-filter-btn[data-status="All"]');
+      if (allBtn) allBtn.textContent = `All Species (${speciesData.length})`;
+
+      const displayList = status === 'All' ? speciesData : list;
+
+      const grid = document.getElementById('speciesGrid');
+      grid.innerHTML = displayList.map(sp => `
+        <article class="bg-white border border-sand-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-forest-700 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${sp.badgeStyle}">${sp.status}</span>
+              <span class="text-xs font-semibold text-slate-500">${sp.population}</span>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-bold text-forest-950">${sp.name}</h3>
+            <p class="text-xs italic text-forest-700 font-medium mb-4">${sp.scientific}</p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 border-t border-sand-200 pt-3.5">
+              <div>
+                <span class="font-bold text-forest-950">Habitat:</span> ${sp.habitat}
+              </div>
+              <div>
+                <span class="font-bold text-terracotta-600">Key Threat:</span> ${sp.threat}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-sand-200">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700 block">Protection Measure</span>
+            <p class="text-xs text-slate-700 mt-0.5">${sp.action}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- 5. ACTION HUB CHECKLIST & CLIPBOARD ---
+    function updatePledgeScore() {
+      const checkboxes = document.querySelectorAll('.pledge-checkbox');
+      const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((checkedCount / total) * 100);
+
+      document.getElementById('pledgeCounter').textContent = `${checkedCount} / ${total} Actions Selected`;
+      document.getElementById('pledgeProgressBar').style.width = `${pct}%`;
+
+      const tier = document.getElementById('pledgeTierLabel');
+      if (checkedCount === 0) tier.textContent = 'Getting Started';
+      else if (checkedCount <= 2) tier.textContent = 'Conscious Consumer';
+      else if (checkedCount <= 4) tier.textContent = 'Ecosystem Advocate';
+      else tier.textContent = 'Asia-Pacific Biodiversity Guardian';
+    }
+
+    function copyPledgeSummary() {
+      const checked = Array.from(document.querySelectorAll('.pledge-checkbox:checked')).map(cb => `• ${cb.value}`);
+      const text = checked.length > 0
+        ? `My Asia-Pacific Biodiversity Conservation Pledge:\n${checked.join('\n')}\n#30x30 #AsiaPacificBiodiversity`
+        : `I stand for protecting Asia-Pacific biodiversity and supporting the 30x30 Global Biodiversity Framework! #30x30 #AsiaPacificBiodiversity`;
+
+      copyTextFallback(text, 'pledgeFeedback', 'Conservation pledge copied to clipboard! Ready to share.');
+    }
+
+    // --- SAFE CLIPBOARD HELPER ---
+    function copyTextFallback(text, feedbackId, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const el = document.getElementById(feedbackId);
+        el.textContent = successMsg;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 3500);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // --- MOBILE NAVIGATION & SCROLL SPY ---
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Active nav highlight on scroll
+    const sections = ['overview', 'hotspots', 'drivers', 'species', 'solutions'];
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 140;
+      let current = 'overview';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = id;
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.nav === current) {
+          link.classList.add('bg-forest-100/80', 'text-forest-900');
+          link.classList.remove('text-slate-700');
+        } else {
+          link.classList.remove('bg-forest-100/80', 'text-forest-900');
+          link.classList.add('text-slate-700');
+        }
+      });
+    });
+
+    // Initialize default views on load
+    window.addEventListener('DOMContentLoaded', () => {
+      filterHotspots('All');
+      filterSpecies('All');
+      updateSimulation();
+    });
+  </script>
+</body>
+</html>
